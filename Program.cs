@@ -73,10 +73,10 @@ else if (resp == "2")
         Console.WriteLine($"{weekStart:MMM}, {weekStart:dd}, {weekStart:yyyy}");
 
         // Print the day labels row
-        Console.WriteLine("Su Mo Tu We Th Fr Sa");
+        Console.WriteLine("Su Mo Tu We Th Fr Sa Tot Avg");
 
         // Print a seperator row
-        Console.WriteLine(" -- -- -- -- -- -- --");
+        Console.WriteLine(" -- -- -- -- -- -- -- --- ---");
 
         // Build and print the hours line with spacing
         string hourLine = "";
@@ -84,6 +84,24 @@ else if (resp == "2")
         {
             hourLine += " " + hours[i].ToString().PadLeft(2);
         }
+
+        // Compute Total
+        int total = 0;
+        for (int i = 0; i < 7; i++)
+        {
+            total += hours[i];
+        }
+
+        // Compute Average
+        double average = total / 7.0;
+
+        // Add total (3 characters wide)
+        hourLine += " " + total.ToString().PadLeft(3);
+
+        // Add average (3 characters wide, 1 decimal place)
+        hourLine += " " + average.ToString("0.0").PadLeft(3);
+
+        // Print the completed line
         Console.WriteLine(hourLine);
         Console.WriteLine();
     }
